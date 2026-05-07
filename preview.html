@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Табір Зелем’янка</title>
+  <meta name="description" content="Сайт-відлік для заїздів табору Зелем’янка у с. Гребенів." />
+
+  <style>
+    :root {
+      --bg: #06111f;
+      --text: #ffffff;
+      --muted: rgba(226, 232, 240, 0.82);
+      --teal: #7dd3fc;
+      --green: #6ee7b7;
+      --blue: #60a5fa;
+      --violet: #a78bfa;
+      --glass: rgba(255, 255, 255, 0.105);
+      --border: rgba(255, 255, 255, 0.18);
+      --shadow: rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 12%, rgba(45, 212, 191, 0.33), transparent 30%),
+        radial-gradient(circle at 84% 78%, rgba(59, 130, 246, 0.25), transparent 36%),
+        linear-gradient(180deg, #09223f, #06111f 68%, #030712);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.42;
+      background-image: radial-gradient(circle, rgba(255,255,255,.95) 1px, transparent 1.6px);
+      background-size: 92px 92px;
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: auto 0 0 0;
+      height: 260px;
+      background:
+        linear-gradient(to top, rgba(2,6,23,1), rgba(2,6,23,0.12), transparent),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 260' preserveAspectRatio='none'%3E%3Cpath d='M0 260V140l150-70 115 84 165-118 188 134 144-87 176 112 145-135 160 126 197-105v179H0z' fill='rgba(2,6,23,.58)'/%3E%3Cpath d='M0 260v-72l120-42 122 62 142-94 158 102 138-66 152 85 172-112 130 85 175-80 131 72v60H0z' fill='rgba(2,6,23,.9)'/%3E%3C/svg%3E");
+      background-size: cover;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .page {
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      width: min(1240px, 100%);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 0;
+      background: transparent;
+      color: white;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+    }
+
+    .brand-icon {
+      width: 50px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: rgba(45, 212, 191, 0.1);
+      border: 1px solid rgba(153, 246, 228, 0.25);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+      font-size: 27px;
+    }
+
+    .brand-title {
+      font-size: 28px;
+      font-weight: 950;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-subtitle {
+      margin-top: 6px;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(204, 251, 241, 0.7);
+    }
+
+    .location-pill, .back-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: white;
+      font-weight: 750;
+      backdrop-filter: blur(14px);
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: calc(100vh - 104px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 22px 0 64px;
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 34px;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(54px, 8vw, 104px);
+      line-height: 0.95;
+      letter-spacing: -0.065em;
+      font-weight: 950;
+    }
+
+    .script {
+      margin-top: 16px;
+      font-size: clamp(26px, 3.5vw, 44px);
+      font-style: italic;
+      color: #99f6e4;
+      text-shadow: 0 0 30px rgba(45, 212, 191, 0.45);
+    }
+
+    .lead {
+      max-width: 620px;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.6;
+    }
+
+    .location-card {
+      min-width: 250px;
+      padding: 20px;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 22px 70px rgba(0, 0, 0, 0.22);
+    }
+
+    .location-card .row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pin {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      border: 1px solid rgba(153,246,228,0.25);
+      background: rgba(45,212,191,0.1);
+      font-size: 26px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 42px;
+    }
+
+    .session-card {
+      position: relative;
+      min-height: 340px;
+      overflow: hidden;
+      border-radius: 34px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: white;
+      cursor: pointer;
+      text-align: left;
+      padding: 30px;
+      box-shadow: 0 28px 90px var(--shadow);
+      backdrop-filter: blur(18px);
+      transition: transform .22s ease, background .22s ease, border-color .22s ease;
+    }
+
+    .session-card:hover {
+      transform: translateY(-7px);
+      background: rgba(255,255,255,0.15);
+      border-color: rgba(255,255,255,0.32);
+    }
+
+    .session-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, var(--accent-glow), transparent 45%),
+        linear-gradient(to top, rgba(2,6,23,.9), transparent 55%);
+      opacity: .95;
+    }
+
+    .session-card::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 170px;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 260' preserveAspectRatio='none'%3E%3Cpath d='M0 260V135l90-55 65 74 90-100 105 120 88-70 82 80 80-100v176H0z' fill='rgba(255,255,255,.10)'/%3E%3Cpath d='M0 260v-80l80-42 70 54 105-82 95 90 90-50 75 67 85-58v101H0z' fill='rgba(2,6,23,.62)'/%3E%3C/svg%3E");
+      background-size: cover;
+      opacity: .88;
+    }
+
+    .session-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .session-icon {
+      width: 66px;
+      height: 66px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 2px solid currentColor;
+      background: rgba(255,255,255,0.06);
+      font-size: 30px;
+      margin-bottom: 28px;
+    }
+
+    .session-title {
+      color: var(--accent);
+      font-size: 26px;
+      font-weight: 950;
+    }
+
+    .session-dates {
+      margin-top: 18px;
+      font-size: clamp(36px, 4vw, 48px);
+      line-height: 1;
+      font-weight: 950;
+      letter-spacing: -0.04em;
+    }
+
+    .line {
+      width: 48px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 999px;
+      margin: 22px 0;
+      opacity: .85;
+    }
+
+    .session-subtitle {
+      max-width: 330px;
+      font-size: 20px;
+      line-height: 1.45;
+      color: rgba(255,255,255,0.88);
+    }
+
+    .details {
+      position: absolute;
+      left: 30px;
+      bottom: 26px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.23);
+      background: rgba(0,0,0,0.18);
+      font-size: 17px;
+      font-weight: 850;
+    }
+
+    .session-1 { --accent: #6ee7b7; --accent-glow: rgba(16,185,129,.30); color: #6ee7b7; }
+    .session-2 { --accent: #60a5fa; --accent-glow: rgba(96,165,250,.30); color: #60a5fa; }
+    .session-3 { --accent: #a78bfa; --accent-glow: rgba(167,139,250,.32); color: #a78bfa; }
+
+    .session-page {
+      display: none;
+    }
+
+    .session-hero {
+      min-height: calc(100vh - 104px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px 0 56px;
+    }
+
+    .session-heading {
+      font-size: clamp(62px, 9vw, 108px);
+      font-weight: 950;
+      letter-spacing: -0.06em;
+      line-height: .95;
+    }
+
+    .session-date-big {
+      margin-top: 12px;
+      color: #99f6e4;
+      font-size: clamp(44px, 5.5vw, 70px);
+      font-weight: 950;
+      letter-spacing: -0.045em;
+    }
+
+    .session-text {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 20px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 42px;
+      overflow: hidden;
+      border-radius: 34px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.1);
+      box-shadow: 0 28px 90px var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .counter {
+      padding: 28px 18px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.13);
+    }
+
+    .counter:last-child {
+      border-right: 0;
+    }
+
+    .counter-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 15px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid rgba(153,246,228,.32);
+      background: rgba(45,212,191,.1);
+      font-size: 27px;
+    }
+
+    .counter-number {
+      color: #99f6e4;
+      font-size: clamp(48px, 6vw, 72px);
+      font-weight: 950;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .counter-label {
+      margin-top: 10px;
+      font-size: 18px;
+      color: rgba(255,255,255,0.86);
+    }
+
+    .down {
+      text-align: center;
+      color: #99f6e4;
+      font-size: 34px;
+      margin-top: 18px;
+      animation: bounce 1.2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    .teams-section {
+      padding: 48px 0 96px;
+    }
+
+    .teams-title {
+      text-align: center;
+      font-size: clamp(40px, 5vw, 58px);
+      font-weight: 950;
+      letter-spacing: -0.04em;
+      margin: 0;
+    }
+
+    .ornament {
+      width: 230px;
+      height: 2px;
+      margin: 20px auto 36px;
+      background: linear-gradient(90deg, transparent, #99f6e4, transparent);
+      border-radius: 999px;
+    }
+
+    .teams-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .teams-grid.bottom {
+      width: min(780px, 100%);
+      margin: 26px auto 0;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .team-card {
+      padding: 28px 22px 24px;
+      border-radius: 34px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(18px);
+      text-align: center;
+      box-shadow: 0 28px 90px rgba(0,0,0,0.24);
+    }
+
+    .medallion {
+      width: 216px;
+      height: 216px;
+      margin: 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      padding: 9px;
+      background: conic-gradient(from 25deg, #f59e0b, #fde68a, #92400e, #fbbf24, #f59e0b);
+      box-shadow: 0 0 42px var(--glow), inset 0 0 18px rgba(0,0,0,.3);
+    }
+
+    .medallion-inner {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 9px solid rgba(251, 191, 36, .82);
+      background:
+        radial-gradient(circle at 34% 24%, rgba(255,255,255,.32), transparent 24%),
+        radial-gradient(circle at center, var(--team-color), rgba(2,6,23,.72) 62%, rgba(2,6,23,.88));
+      box-shadow: inset 0 0 45px rgba(0,0,0,.45);
+      font-size: 86px;
+      text-shadow: 0 8px 22px rgba(0,0,0,.55);
+    }
+
+    .team-name {
+      margin-top: 18px;
+      font-size: 24px;
+      font-weight: 950;
+    }
+
+    .blue { --team-color: rgba(59,130,246,.95); --glow: rgba(59,130,246,.55); }
+    .green { --team-color: rgba(34,197,94,.95); --glow: rgba(34,197,94,.55); }
+    .orange { --team-color: rgba(249,115,22,.95); --glow: rgba(249,115,22,.55); }
+    .yellow { --team-color: rgba(234,179,8,.95); --glow: rgba(234,179,8,.55); }
+    .red { --team-color: rgba(239,68,68,.95); --glow: rgba(239,68,68,.55); }
+
+    @media (max-width: 980px) {
+      .hero-top {
+        grid-template-columns: 1fr;
+      }
+
+      .location-card {
+        display: none;
+      }
+
+      .cards, .teams-grid, .teams-grid.bottom {
+        grid-template-columns: 1fr;
+        width: 100%;
+      }
+
+      .countdown {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .counter:nth-child(2) {
+        border-right: 0;
+      }
+
+      .counter:nth-child(1), .counter:nth-child(2) {
+        border-bottom: 1px solid rgba(255,255,255,0.13);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      header {
+        padding: 18px 0;
+      }
+
+      .brand-title {
+        font-size: 22px;
+      }
+
+      .brand-icon {
+        width: 44px;
+        height: 44px;
+      }
+
+      .location-pill {
+        display: none;
+      }
+
+      .hero {
+        padding-bottom: 44px;
+      }
+
+      .session-card {
+        min-height: 320px;
+        padding: 24px;
+      }
+
+      .details {
+        left: 24px;
+        bottom: 24px;
+      }
+
+      .countdown {
+        grid-template-columns: 1fr;
+      }
+
+      .counter, .counter:nth-child(2) {
+        border-right: 0;
+        border-bottom: 1px solid rgba(255,255,255,0.13);
+      }
+
+      .counter:last-child {
+        border-bottom: 0;
+      }
+
+      .medallion {
+        width: 190px;
+        height: 190px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page home-page" id="homePage">
+    <div class="container">
+      <header>
+        <button class="brand" onclick="openHome()">
+          <div class="brand-icon">⛰️</div>
+          <div>
+            <div class="brand-title">Табір Зелем’янка</div>
+            <div class="brand-subtitle">с. Гребенів</div>
+          </div>
+        </button>
+
+        <div class="location-pill">📍 с. Гребенів</div>
+      </header>
+
+      <main class="hero">
+        <div class="hero-top">
+          <section>
+            <h1>Літо. Карпати. Друзі.</h1>
+            <div class="script">Пригоди, що залишаться назавжди</div>
+            <p class="lead">
+              Табір Зелем’янка — місце, де народжуються спогади,
+              знаходяться друзі та відкривається справжній ти.
+            </p>
+          </section>
+
+          <aside class="location-card">
+            <div class="row">
+              <div class="pin">📍</div>
+              <div>
+                <strong>с. Гребенів</strong><br />
+                <span style="color: rgba(226,232,240,.75)">Карпатський табір</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <section class="cards">
+          <button class="session-card session-1" onclick="openSession(1)">
+            <div class="session-inner">
+              <div class="session-icon">🌲</div>
+              <div class="session-title">I заїзд</div>
+              <div class="session-dates">8.06 – 21.06</div>
+              <div class="line"></div>
+              <div class="session-subtitle">Перший заїзд уже скоро</div>
+            </div>
+            <div class="details">Детальніше <span>→</span></div>
+          </button>
+
+          <button class="session-card session-2" onclick="openSession(2)">
+            <div class="session-inner">
+              <div class="session-icon">🔥</div>
+              <div class="session-title">II заїзд</div>
+              <div class="session-dates">27.06 – 10.07</div>
+              <div class="line"></div>
+              <div class="session-subtitle">До другого заїзду ще трошки</div>
+            </div>
+            <div class="details">Детальніше <span>→</span></div>
+          </button>
+
+          <button class="session-card session-3" onclick="openSession(3)">
+            <div class="session-inner">
+              <div class="session-icon">⛺</div>
+              <div class="session-title">III заїзд</div>
+              <div class="session-dates">16.07 – 29.07</div>
+              <div class="line"></div>
+              <div class="session-subtitle">Найкрутіша подія цього літа — третій заїзд</div>
+            </div>
+            <div class="details">Детальніше <span>→</span></div>
+          </button>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="page session-page" id="sessionPage">
+    <div class="container">
+      <header>
+        <button class="brand" onclick="openHome()">
+          <div class="brand-icon">⛰️</div>
+          <div>
+            <div class="brand-title">Табір Зелем’янка</div>
+            <div class="brand-subtitle">с. Гребенів</div>
+          </div>
+        </button>
+
+        <button class="back-button" onclick="openHome()">На головну</button>
+      </header>
+
+      <main class="session-hero">
+        <section>
+          <div class="session-heading" id="sessionTitle">I заїзд</div>
+          <div class="session-date-big" id="sessionDates">8.06 – 21.06</div>
+          <p class="session-text">Відлік до початку заїзду.</p>
+          <div class="script" style="font-size: 30px;">Найкращі пригоди починаються тут!</div>
+        </section>
+
+        <section class="countdown" aria-label="Відлік до початку заїзду">
+          <div class="counter">
+            <div class="counter-icon">📅</div>
+            <div class="counter-number" id="days">00</div>
+            <div class="counter-label">днів</div>
+          </div>
+          <div class="counter">
+            <div class="counter-icon">🕒</div>
+            <div class="counter-number" id="hours">00</div>
+            <div class="counter-label">годин</div>
+          </div>
+          <div class="counter">
+            <div class="counter-icon">⌛</div>
+            <div class="counter-number" id="minutes">00</div>
+            <div class="counter-label">хвилин</div>
+          </div>
+          <div class="counter">
+            <div class="counter-icon">⏱️</div>
+            <div class="counter-number" id="seconds">00</div>
+            <div class="counter-label">секунд</div>
+          </div>
+        </section>
+
+        <div class="down">⌄</div>
+      </main>
+
+      <section class="teams-section">
+        <h2 class="teams-title">Команди заїзду</h2>
+        <div class="ornament"></div>
+
+        <div class="teams-grid">
+          <article class="team-card">
+            <div class="medallion blue"><div class="medallion-inner">🐻</div></div>
+            <div class="team-name">Синій ведмідь</div>
+          </article>
+
+          <article class="team-card">
+            <div class="medallion green"><div class="medallion-inner">🦊</div></div>
+            <div class="team-name">Зелений лис</div>
+          </article>
+
+          <article class="team-card">
+            <div class="medallion orange"><div class="medallion-inner">🐦‍⬛</div></div>
+            <div class="team-name">Помаранчевий крук</div>
+          </article>
+        </div>
+
+        <div class="teams-grid bottom">
+          <article class="team-card">
+            <div class="medallion yellow"><div class="medallion-inner">🦡</div></div>
+            <div class="team-name">Жовтий кріт</div>
+          </article>
+
+          <article class="team-card">
+            <div class="medallion red"><div class="medallion-inner">🦢</div></div>
+            <div class="team-name">Червоний лебідь</div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const sessions = {
+      1: {
+        title: "I заїзд",
+        dates: "8.06 – 21.06",
+        start: "2026-06-08T09:00:00+03:00"
+      },
+      2: {
+        title: "II заїзд",
+        dates: "27.06 – 10.07",
+        start: "2026-06-27T09:00:00+03:00"
+      },
+      3: {
+        title: "III заїзд",
+        dates: "16.07 – 29.07",
+        start: "2026-07-16T09:00:00+03:00"
+      }
+    };
+
+    let currentSession = sessions[1];
+
+    function openSession(id) {
+      currentSession = sessions[id];
+      document.getElementById("sessionTitle").textContent = currentSession.title;
+      document.getElementById("sessionDates").textContent = currentSession.dates;
+      document.getElementById("homePage").style.display = "none";
+      document.getElementById("sessionPage").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      updateCountdown();
+    }
+
+    function openHome() {
+      document.getElementById("homePage").style.display = "block";
+      document.getElementById("sessionPage").style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function pad(value) {
+      return String(value).padStart(2, "0");
+    }
+
+    function updateCountdown() {
+      const targetDate = new Date(currentSession.start).getTime();
+      const now = new Date().getTime();
+      const diff = Math.max(targetDate - now, 0);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = pad(days);
+      document.getElementById("hours").textContent = pad(hours);
+      document.getElementById("minutes").textContent = pad(minutes);
+      document.getElementById("seconds").textContent = pad(seconds);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
